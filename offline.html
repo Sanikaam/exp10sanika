@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy — You're Offline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #1a1a2e;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      padding: 24px;
+    }
+    .card {
+      text-align: center;
+      max-width: 440px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 48px 36px;
+    }
+    .icon { font-size: 4rem; margin-bottom: 24px; animation: pulse 2s infinite; }
+    h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 12px; color: #c9a84c; }
+    p  { color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 32px; }
+    button {
+      padding: 13px 32px;
+      background: #c9a84c; color: #0d0d0d;
+      border: none; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover { background: #deba62; transform: translateY(-2px); }
+    .status {
+      margin-top: 24px;
+      font-size: 0.8rem; color: rgba(255,255,255,0.3);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">📡</div>
+    <h1>You're Offline</h1>
+    <p>
+      It looks like you've lost your internet connection.
+      Don't worry — ShopEasy saves your browsing so you can
+      pick up right where you left off.
+    </p>
+    <button onclick="window.location.reload()">🔄 Try Again</button>
+    <p class="status">ShopEasy PWA — Cached content may still be available</p>
+  </div>
+  <script>
+    // Auto reload when back online
+    window.addEventListener('online', () => window.location.reload());
+  </script>
+</body>
+</html>
